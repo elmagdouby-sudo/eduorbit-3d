@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EduOrbit 3D — College Cost, Scholarship &amp; Loan ROI Simulator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="head-inner">
+      <div class="brand">
+        <div class="orbit-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-24 12 12)"/>
+            <ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(24 12 12)"/>
+          </svg>
+        </div>
+        <div>
+          <h1>EduOrbit 3D</h1>
+          <p>Interactive 3D College Financial Aid Decoder, Compound Loan &amp; Career ROI Planner</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <span class="pill"><span class="dot" id="rtDot"></span><span id="rtLabel">Detecting runtime...</span></span>
+        <span class="pill">Cosmo Hacks 2026 · Middle/High School (13–18) · GradBuddy Track</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="grid-top">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">3D Education Funding Universe</h2>
+            <p class="hint">Drag to orbit in 3D · Planet sizes scale live with your scholarships, savings &amp; loan debt</p>
+          </div>
+          <span class="grade-badge g-A" id="gradeBadge">Grade A</span>
+        </div>
+        <div class="canvas-box"><canvas id="orbitCanvas"></canvas></div>
+        <div class="legend">
+          <span class="leg-item"><span class="sw" style="background:#10b981"></span>Scholarships &amp; Grants</span>
+          <span class="leg-item"><span class="sw" style="background:#22d3ee"></span>Family &amp; Work-Study</span>
+          <span class="leg-item"><span class="sw" style="background:#f59e0b"></span>Subsidized Loan Principal</span>
+          <span class="leg-item"><span class="sw" style="background:#f43f5e"></span>Unsubsidized + Total Interest</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <h2 class="card-title">Financial Aid Package Simulator</h2>
+            <p class="hint">Load a realistic student path or customize your own financial aid letter</p>
+          </div>
+        </div>
+        <div class="chips" id="offerPresets">
+          <button class="chip active" data-idx="0" type="button">In-State Public</button>
+          <button class="chip" data-idx="1" type="button">Private STEM (Merit Aid)</button>
+          <button class="chip" data-idx="2" type="button">Community College -> Transfer</button>
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-top"><span>Annual Tuition &amp; Fees</span><span id="vTuition">$11,800</span></div>
+          <input type="range" id="sTuition" min="2000" max="65000" step="500" value="11800" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-top"><span>Housing, Meals &amp; Books / yr</span><span id="vHousing">$13,200</span></div>
+          <input type="range" id="sHousing" min="2000" max="24000" step="400" value="13200" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-top"><span>Scholarships &amp; Grants / yr (Free Money)</span><span id="vGrants">$9,500</span></div>
+          <input type="range" id="sGrants" min="0" max="50000" step="500" value="9500" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-top"><span>Family Savings &amp; Part-Time Work / yr</span><span id="vFamily">$6,500</span></div>
+          <input type="range" id="sFamily" min="0" max="25000" step="500" value="6500" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-top"><span>Loan Interest Rate (APR %)</span><span id="vApr">5.5%</span></div>
+          <input type="range" id="sApr" min="2.0" max="11.0" step="0.1" value="5.5" />
+        </div>
+        <div class="slider-row">
+          <div class="slider-top"><span>Expected Starting Career Salary / yr</span><span id="vSalary">$68,000</span></div>
+          <input type="range" id="sSalary" min="38000" max="135000" step="2000" value="68000" />
+        </div>
+      </div>
+    </section>
+
+    <section class="kpis">
+      <div class="kpi"><div class="kpi-l">4-Year Net Price</div><div class="kpi-v" id="kNet">--</div></div>
+      <div class="kpi"><div class="kpi-l">Balance at Graduation</div><div class="kpi-v" id="kDebt">--</div></div>
+      <div class="kpi"><div class="kpi-l">10-Yr Monthly Payment</div><div class="kpi-v" id="kMonthly">--</div></div>
+      <div class="kpi"><div class="kpi-l">+$150/mo Interest Saved</div><div class="kpi-v" id="kSaved" style="color:var(--emerald)">--</div></div>
+      <div class="kpi"><div class="kpi-l">Career Break-Even ROI</div><div class="kpi-v" id="kRoi">--</div></div>
+    </section>
+
+    <section class="card" style="margin-bottom:20px;">
+      <div class="card-head">
+        <div>
+          <h2 class="card-title">Side-by-Side University Aid Offer Comparison</h2>
+          <p class="hint" id="cmpSummary">Comparing Sticker Price vs. True 10-Year Lifetime Cost across 3 student pathways</p>
+        </div>
+      </div>
+      <div class="compare-grid" id="compareGrid"></div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">Smart Student Debt-Reduction Action Plan</h2>
+      <ul class="tip-list" id="adviceList"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
